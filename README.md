@@ -41,9 +41,48 @@ Ask OpenCode:
 "Use the custom check_questions tool to validate questions.json
 and report the result."
 
-## Verification so far
-The Python checker was run manually on 35 questions.
-It reported passed: true and an empty error list.
+## Milestone 2 – Verification Loop
+
+For Milestone 2, we extended our quiz harness with additional verification functionality.
+
+### Custom Tools
+
+- `check_questions`: Validates quiz question data and checks the stored answers against the reference answer key.
+- `run_quiz_test`: Runs automated tests for the quiz application's behaviour.
+
+### Verification Loop
+
+OpenCode uses the verification tools to check its implementation. When a test fails, the agent can modify the code and execute the check again.
+
+The verification loop is:
+
+**Test → Failure → Code correction → Retest → Pass**
+
+### Stop Criterion
+
+Both verification tools share a maximum of three verification attempts per OpenCode session.
+
+The fourth verification call is blocked.
+
+We implemented automated tests in `.opencode/tests/check_verification_limit.mjs`. All four retry-limit tests passed.
+
+### Permissions and Isolation
+
+Permissions are configured in `opencode.jsonc`.
+
+The configuration restricts file access, source-code modification, and command execution.
+
+The permission concept and known limitations are documented in `SECURITY.md`.
+
+### Verification Limit Test
+
+From the target application's root directory, run:
+
+```powershell
+node --no-warnings .opencode\tests\check_verification_limit.mjs
+```
+
+The expected result is four passing tests.
 
 ## Limitations
 The checker validates the structure of the question data.
